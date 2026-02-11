@@ -1,0 +1,37 @@
+mode: "offline"
+
+model:
+  name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  local_path: "./models/tinyllama"
+
+dataset:
+  name: "Intel/orca_dpo_pairs"
+  local_path: "./data/orca_dpo"
+  split: "train"
+  max_samples: null
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+wandb:
+  enabled: true
+  mode: "offline"
+  project: "preference-learning-comparison"
+  run_name: "full-dpo-chat"
+
+training:
+  num_epochs: 2
+  batch_size: 2
+  learning_rate: 5.0e-5
+  max_length: 512
+  max_prompt_length: 256
+  gradient_accumulation_steps: 8
+  warmup_ratio: 0.1
+  bf16: true
+  output_dir: "./outputs/comparison/dpo_chat"
+
+# DPO-specific parameter
+beta: 0.1

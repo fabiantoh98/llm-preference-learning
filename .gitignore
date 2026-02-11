@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# Downloaded data and models (large files)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+
+# Training outputs (large model checkpoints)
+outputs/
+
+# W&B logs
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+#docs
+LEARNING_PLAN.md
